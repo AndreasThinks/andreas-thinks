@@ -1,0 +1,15 @@
+---
+title: "Andreas Thinks"
+---
+
+## Welcome
+
+This is a Quarto website showcasing various experiments and ideas.
+
+## Recent Posts
+
+Check out the [blog](/posts/) for the latest posts!
+
+## About
+
+Andreas Thinks is a space for exploring creative coding, music, and interactive web technologies.

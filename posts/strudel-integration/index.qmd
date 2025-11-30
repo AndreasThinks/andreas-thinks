@@ -1,0 +1,150 @@
+---
+title: "Live Coding Music in Quarto with Strudel"
+description: "Introducing a new Quarto extension for embedding interactive Strudel music patterns"
+author: "Andreas Thinks"
+date: "2025-11-30"
+categories: [quarto, music, live-coding, extensions]
+filters:
+  - strudel
+---
+
+I'm excited to introduce a new Quarto extension that brings the magic of [Strudel](https://strudel.cc) live coding to your Quarto documents! With this extension, you can embed interactive, live-editable music patterns directly in your blog posts, documentation, or presentations.
+
+## What is Strudel?
+
+Strudel is a browser-based live coding environment for creating algorithmic music patterns. It's a JavaScript port of [TidalCycles](https://tidalcycles.org/), bringing the expressive pattern language to the web. With Strudel, you can write code that generates complex, evolving musical patterns in real-time.
+
+## Getting Started
+
+First, install the extension in your Quarto project:
+
+```bash
+quarto add andreas-thinks/strudel
+```
+
+Then, add the `strudel` filter to your document's YAML front matter:
+
+```yaml
+---
+title: "My Document"
+filters:
+  - strudel
+---
+```
+
+## Basic Example
+
+Here's a simple beat pattern you can edit and play right here in the browser:
+
+```{.strudel}
+sound("bd sd, ~ cp")
+```
+
+Click the play button (▶) in the embed above to hear it! The pattern alternates between a bass drum (bd), snare drum (sd), and clap (cp).
+
+## More Complex Patterns
+
+Let's create something more musical with melodic patterns:
+
+```{.strudel height="450"}
+note("c3 eb3 g3 bb3")
+  .s("sawtooth")
+  .cutoff(sine.range(300, 5000).slow(4))
+  .room(0.5)
+  .delay(0.5)
+```
+
+This example plays a C minor 7th chord with a sweeping filter and some reverb and delay effects.
+
+## Euclidean Rhythms
+
+Strudel makes it easy to create [Euclidean rhythms](https://en.wikipedia.org/wiki/Euclidean_rhythm) - a mathematical approach to rhythm found in music traditions worldwide:
+
+```{.strudel height="450"}
+stack(
+  s("bd").euclidean(3, 8),
+  s("sd").euclidean(5, 8),
+  s("hh").euclidean(7, 8)
+)
+```
+
+This creates three interlocking rhythmic patterns: 3 kicks distributed across 8 steps, 5 snares across 8 steps, and 7 hi-hats across 8 steps.
+
+## Generative Melodies
+
+One of Strudel's superpowers is creating evolving, generative music:
+
+```{.strudel height="500"}
+note("<[c3 eb3 g3] [f3 ab3 c4] [bb2 d3 f3] [g2 bb2 d3]>")
+  .every(4, x => x.rev())
+  .scale('C:minor')
+  .s("triangle")
+  .lpf(sine.range(200, 2000).slow(8))
+  .room(0.7)
+  .stack(
+    note("c5 g5 eb5 bb5")
+      .struct("x(3,8)")
+      .s("square")
+      .lpf(2000)
+      .gain(0.3)
+  )
+```
+
+This creates a chord progression in C minor with an arpeggio on top, evolving filter sweeps, and reverb.
+
+## Embedding Existing Patterns
+
+You can also embed patterns you've already created on strudel.cc using the tune ID from the share URL:
+
+{{< strudel tune="xwWRfuCE8TAR" width="100%" height="400" >}}
+
+## Customization Options
+
+The extension supports several parameters:
+
+### For Code Blocks
+
+````markdown
+```{.strudel height="600" width="800px"}
+sound("bd sd hh cp")
+```
+````
+
+- **height**: Height in pixels (default: "400")
+- **width**: Width with CSS units (default: "100%")
+
+### For Shortcodes (Tune Embedding)
+
+```markdown
+{{< strudel tune="TUNE_ID" width="100%" height="400" >}}
+```
+
+- **tune**: Strudel.cc tune ID (required)
+- **height**: Height in pixels (default: "400")
+- **width**: Width with CSS units (default: "100%")
+
+## Learning Resources
+
+Want to learn more about Strudel? Check out these resources:
+
+- [Strudel Tutorial](https://strudel.cc/workshop/getting-started/) - Interactive getting started guide
+- [Pattern Reference](https://strudel.cc/learn/patterns/) - Comprehensive pattern documentation
+- [Function Reference](https://strudel.cc/learn/functions/) - All available functions
+- [Strudel Discord](https://discord.com/invite/ugU7rGjKzq) - Join the community
+
+## How It Works
+
+The extension uses the [@strudel/embed](https://www.npmjs.com/package/@strudel/embed) package to embed Strudel's REPL as a web component. The extension:
+
+1. Loads the Strudel embed script from unpkg CDN
+2. Processes code blocks with the `.strudel` class
+3. Wraps your code in a `<strudel-repl>` custom element
+4. Renders an interactive, editable music environment
+
+## Conclusion
+
+This extension makes it easy to share live-codeable music examples in your Quarto documents. Whether you're teaching algorithmic composition, documenting creative coding projects, or just want to add some interactive musical elements to your blog, the Strudel extension has you covered.
+
+Try editing the examples above - change the notes, add effects, or create entirely new patterns. The best way to learn Strudel is to experiment!
+
+Happy live coding! 🎵
